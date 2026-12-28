@@ -26,7 +26,7 @@ window.__ModuleLoader__.load({
       const [busy, setBusy] = useState(false);
       async function call(method, ...params) {
         await mounting;
-        const remote = ctx.get(`remote.${namespace}`);
+        const remote = ctx.get(`remote:${namespace}`);
         const result = await remote[method](...params);
         if (!result.ok) throw new Error(result.error?.message ?? 'ChatGPT account operation failed.');
         return result.value;

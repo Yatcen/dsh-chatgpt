@@ -1,6 +1,6 @@
 # Windows Desktop 验证
 
-目标为官方 DeepSeek Harness Desktop `0.2.2-rc.3` x64。开发验收使用校验过 SHA-512 的官方 Windows 安装包解包运行，使用独立 `DSH_HOME` 和 Electron 用户数据目录。包由官方 Desktop 自带 CLI 安装，随后从实际 Desktop 设置页和会话界面执行测试。 [官方发行](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.2-rc.3)
+v0.1.x 的验证目标为官方 DeepSeek Harness Desktop `0.2.2-rc.3` x64，v0.2.0 适配 `0.4.0-rc.1` x64。开发验收使用校验过 SHA-512 的官方 Windows 安装包解包运行，使用独立 `DSH_HOME` 和 Electron 用户数据目录。包由官方 Desktop 自带 CLI 安装，随后从实际 Desktop 设置页和会话界面执行测试。 [官方发行](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.2-rc.3)
 
 ## 隔离测试
 
@@ -58,3 +58,21 @@
 | Luna 流式回复 | 通过 `dsh-chatgpt` 路由发送一条真实 `gpt-5.6-luna` 消息，收到 12 个文本增量，回复正常结束。 |
 | MemSearch 自动捕获与索引 | MemSearch `0.1.8` 自动保存本轮对话并生成向量索引。本地查询成功命中新捕获的记录。 |
 | Windows 闪窗 | 从发消息前到索引完成后持续监测 100 秒，未检测到可见的命令窗口，也未发现新启动的 Windows Terminal 进程。 |
+## v0.2.0 / Desktop 0.4.0-rc.1 升级验收
+
+v0.2.0 更新 `engines.dsh` 与 DSH peer dependencies 至 `0.4.0-rc.1`，Schemastery peer 更新为 `~3.21.0`，账户卡改用 Cordis 新版 `remote:dshChatgpt` 关联服务。此兼容声明依据官方 Desktop 安装包中的运行文件和端到端测试。
+
+| 项目 | 结果 |
+| --- | --- |
+| 本地回归 | 16 项测试通过，覆盖授权、刷新、流式取消、代理、HTTP 错误与后台修复范围。 |
+| 隔离 Desktop | 使用本机官方 0.4.0-rc.1 Desktop，独立 Harness home 和用户数据目录，通过官方 CLI 安装 v0.2.0。授权卡、主对话流和 Codex 委派依次输出 `DESKTOP_ACCOUNT_OK`、`DESKTOP_STREAM_OK`、`DESKTOP_DELEGATION_OK`。 |
+| 正式安装 | 现有 Desktop profile 由 0.1.1 升级为 0.2.0。热加载遇到其他旧插件的兼容性诊断，正常退出并重新打开 Desktop 后，本插件成功加载。 |
+| 授权与代理 | 沿用现有 ChatGPT 账号授权和 `http://127.0.0.1:7897` 本地代理，原默认模型设置已恢复。真实推理与独立子 Agent 均成功。 |
+| Luna 主对话 | `gpt-5.6-luna` 流式返回 `DSH_V040_LUNA_OK`，会话记录含 7 个文本增量和 `completed` 终态。 |
+| Codex 独立子 Agent | 正式配置原先缺少可执行文件路径，补入本机已安装的官方 `codex.exe` 后，父模型实际调用 `subagent_dsh_chatgpt`，等待独立任务。父会话记录了 `subagent-settled`、`stopReason: completed`，并最终返回 `DSH_V040_CODEX_OK`。 |
+| 后台静默 | 主对话测试期间监测 65 秒，未发现可见命令窗口。MemSearch 0.1.8 的既有静默补丁保持生效。 |
+| MemSearch 当前限制 | 本轮自动写入了带会话锚点的记录，已有向量索引可查询。摘要记录提示 `dsh CLI not found`，正文被省略，按测试标识符查询未命中。本轮的正文摘要与语义召回仍需配置可用的 headless CLI 后复验。 |
+
+正式 profile 中的旧版 `dsh-better-sidebar` 另有不兼容诊断。该诊断涉及其自身的 DSH peer requirements。
+
+此前 v0.1.x 的订阅额度与 Credits 验收记录继续保留。本次升级测试验证两条路径可用，逐笔额度扣减仍缺少独立用量记录。

@@ -4,18 +4,18 @@
 
 ## 当前阶段
 
-已提供可安装的 `dsh-chatgpt 0.1.1`，支持官方 Windows Desktop `0.2.2-rc.3`。v0.1.0 已在隔离 Desktop 中用真实账户验证 GPT 主对话流和独立 Codex 子 Agent 回传。测试期间 Credits 回退始终关闭，两条路径的真实验收请求均使用 ChatGPT 订阅内额度，均未使用 Credits。具体扣减量无法逐笔核对。见 [实测记录](docs/DESKTOP_VALIDATION.md#2026-11-14-实测)。
+已提供可安装的 `dsh-chatgpt 0.2.0`，支持官方 Windows Desktop `0.4.0-rc.1`。旧版 Desktop `0.2.2-rc.3` 可使用 v0.1.1。v0.1.0 已在隔离 Desktop 中用真实账户验证 GPT 主对话流和独立 Codex 子 Agent 回传。测试期间 Credits 回退始终关闭，两条路径的真实验收请求均使用 ChatGPT 订阅内额度，均未使用 Credits。具体扣减量无法逐笔核对。见 [实测记录](docs/DESKTOP_VALIDATION.md#2026-11-14-实测)。
 
 ## 安装和使用
 
-1. 从项目根目录运行 `npm pack` 生成 `dsh-chatgpt-0.1.1.tgz`，或使用已打好的包。
+1. 从项目根目录运行 `npm pack` 生成 `dsh-chatgpt-0.2.0.tgz`，或使用已打好的包。
 2. 打开官方 Desktop 一次以创建 profile。启用 **Manage dsh Command** 后完全退出 Desktop，在新开的 PowerShell 中执行：
 
    ```powershell
-   dsh plugin --profile desktop add ./dsh-chatgpt-0.1.1.tgz
+   dsh plugin --profile desktop add ./dsh-chatgpt-0.2.0.tgz
    ```
 
-3. 重启 Desktop，从 **Settings → Models → ChatGPT** 点击 **Continue with ChatGPT**，再打开授权链接。自行选择 ChatGPT 账号与 workspace，授权计划用量，随后返回 Desktop。对话输入框的模型选择器会展示该账户当前公开的模型。
+3. 已授权用户升级后可继续使用现有 ChatGPT 授权和代理设置。首次使用时，重启 Desktop，从 **Settings → Models → ChatGPT** 点击 **Continue with ChatGPT**，再打开授权链接。自行选择 ChatGPT 账号与 workspace，授权计划用量，随后返回 Desktop。对话输入框的模型选择器会展示该账户当前公开的模型。
 4. 使用独立子 Agent 时，通过 ChatGPT 行的 **Edit** 填写官方 Codex `codex.exe` 的绝对路径。若用 Windows npm 安装 Codex，请使用对应平台包 `vendor/.../bin/codex.exe` 中的二进制。可填写列表中的模型 slug，也可留空采用列表首个模型。对话中要求当前 Agent 使用 `subagent_dsh_chatgpt` 委派一个只读文本任务。
 5. 在 ChatGPT 卡片中切换账户、注销或打开计划用量页。卸载时退出 Desktop，执行 `dsh plugin --profile desktop remove dsh-chatgpt`。
 

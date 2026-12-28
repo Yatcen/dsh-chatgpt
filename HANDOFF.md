@@ -6,7 +6,7 @@
 
 当前阶段已交付 Windows Desktop 的可安装插件。隔离 profile 已通过真实账户的主对话与 Codex 子任务验收，额度判断和证据范围已写入实测记录。
 
-当前安装包版本为 `v0.1.1`，首次 Git 基线为 `85a3530`。
+当前安装包版本为 `v0.2.0`，适配官方 Windows Desktop `0.4.0-rc.1`，首次 Git 基线为 `85a3530`。
 
 ## 已完成
 
@@ -41,7 +41,7 @@
 
 ## 下一项任务
 
-下一次升级 MemSearch 前，在隔离 Desktop 中验证新版是否已经静默启动。上游支持后，移除旧版本兼容补丁。
+修复正式 Desktop 的 MemSearch headless CLI 配置，再用一条合成对话验证正文摘要与语义召回。当前捕获记录因 CLI 缺失只写入了会话锚点和摘要不可用提示。
 
 ## 最小启动与验证
 
@@ -62,3 +62,10 @@ npm pack
 - 2026-11-14：主模型走直接 Responses 路径；独立 Agent 走 Codex app-server 路径。
 - 2026-11-14：第一实现任务必须先核实 DSH 插件契约，不依据名称猜测技术栈。
 - 2026-11-14：真实 OAuth 和额度消耗必须在 fake adapter 契约验证后进行。
+
+## v0.2.0 适配结果
+
+- 已将 DSH 兼容声明及 peer dependencies 更新至官方 Windows Desktop 0.4.0-rc.1，并采用新版 Cordis 关联服务分隔符。
+- 16 项本地测试通过。独立新版 Desktop 通过 `DESKTOP_ACCOUNT_OK`、`DESKTOP_STREAM_OK`、`DESKTOP_DELEGATION_OK`。
+- 现有正式 profile 已升级至 0.2.0，真实 Luna 回复正常。授权和代理继续可用，MemSearch 自动捕获已确认。
+- 正式 Codex 子 Agent 已完成回传，原默认模型与代理设置保留。MemSearch 当前缺少 dsh CLI，正文摘要与语义召回尚待复验。详见验收文档。

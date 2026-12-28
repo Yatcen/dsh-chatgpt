@@ -31,3 +31,14 @@
 ## 离线验证
 
 从项目根目录运行 `node --test test/dsh-contract.test.mjs`。夹具放在 `test/fixtures/dsh-contract.mjs`，测试覆盖模型发现与单个文本流终态、主模型取消、不同子任务独立返回结果，以及取消一个子任务时另一个仍能完成。测试使用本地服务替身。Desktop Bundle 加载、官方 OAuth、请求计费及真实 Codex 行为需另行端到端验证。
+
+## Desktop 0.4.0-rc.1 适配
+
+v0.2.0 的运行时依据为本机官方 Desktop 归档内的 `desktop-runtime.json` 和同版本共享包。该发行版使用 Node.js `24.22.3`、Cordis `4.3.0` 和 Schemastery `3.21.0`。
+
+- Bundle 的 `engines.dsh` 与 DSH peer dependencies 更新为 `0.4.0-rc.1`，Schemastery 更新为 `~3.21.0`。
+- 账户卡采用新版关联服务写法 `ctx.get('remote:dshChatgpt')`。RPC namespace 与授权存储继续沿用原有标识。
+- 核对了 `LlmAdapter`、可配置模型注册、`subagents.registerProvider`、外部 provider 的 `start` 请求及结果，以及 `hmr.watchConfig/reconcileProfile`。现有实现已通过官方新版 Desktop 的授权、主对话与 Codex 委派夹具测试。
+- 本版兼容声明针对 `0.4.0-rc.1`。v0.1.1 保留原先 `0.2.2-rc.3` 的兼容声明。
+
+[官方版本记录](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1)

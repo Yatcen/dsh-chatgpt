@@ -1,6 +1,6 @@
 {
   "name": "dsh-chatgpt",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "ChatGPT plan access for DeepSeek Harness models and Codex subagents",
   "type": "module",
   "main": "./src/index.js",
@@ -11,7 +11,7 @@
     "./package.json": "./package.json"
   },
   "files": ["src", "cordis.patch.yml", "docs", "HANDOFF.md"],
-  "engines": { "node": ">=24.9.0", "dsh": "0.4.0-rc.1" },
+  "engines": { "node": ">=24.9.0", "dsh": "*" },
   "dsh": {
     "bundle": { "patch": "./cordis.patch.yml", "platforms": ["win32"] },
     "client": { "platform": "web" }
@@ -22,9 +22,9 @@
     "undici": "8.11.2"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh-llm": "0.4.0-rc.1",
-    "@deepseek-ai/dsh-typert-protocol": "0.4.0-rc.1",
-    "@deepseek-ai/schemastery": "~3.21.0"
+    "@deepseek-ai/dsh-llm": "*",
+    "@deepseek-ai/dsh-typert-protocol": "*",
+    "@deepseek-ai/schemastery": "*"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/dsh-llm": { "optional": true },

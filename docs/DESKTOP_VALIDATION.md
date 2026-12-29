@@ -1,6 +1,6 @@
 # Windows Desktop 验证
 
-v0.1.x 的验证目标为官方 DeepSeek Harness Desktop `0.2.2-rc.3` x64，v0.2.0 适配 `0.4.0-rc.1` x64。开发验收使用校验过 SHA-512 的官方 Windows 安装包解包运行，使用独立 `DSH_HOME` 和 Electron 用户数据目录。包由官方 Desktop 自带 CLI 安装，随后从实际 Desktop 设置页和会话界面执行测试。 [官方发行](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.2-rc.3)
+v0.1.x 的验证目标为官方 DeepSeek Harness Desktop `0.2.2-rc.3` x64，v0.2.0 适配 `0.4.0-rc.1` x64。从 v0.2.1 开始不限制 DSH 版本。隔离验收使用独立 `DSH_HOME` 和 Electron 用户数据目录。包由官方 Desktop 自带 CLI 安装，随后从实际 Desktop 设置页和会话界面执行测试。 [官方发行](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.2-rc.3)
 
 ## 隔离测试
 
@@ -76,3 +76,17 @@ v0.2.0 更新 `engines.dsh` 与 DSH peer dependencies 至 `0.4.0-rc.1`，Schemas
 正式 profile 中的旧版 `dsh-better-sidebar` 另有不兼容诊断。该诊断涉及其自身的 DSH peer requirements。
 
 此前 v0.1.x 的订阅额度与 Credits 验收记录继续保留。本次升级测试验证两条路径可用，逐笔额度扣减仍缺少独立用量记录。
+
+## v0.2.1 取消 DSH 版本限制
+
+| 项目 | 结果 |
+| --- | --- |
+| 本地回归 | 17 项测试通过，新增检查覆盖 `engines.dsh`、三个宿主 peer 的通配符及锁文件一致性。 |
+| 版本检查 | 用 Desktop `0.4.0-rc.1` 自带的 `evaluatePluginCompatibility` 检查包内清单。`0.2.2-rc.3`、`0.4.0-rc.1`、`0.4.0-rc.2`、`0.4.0`、`0.5.0-alpha.1`、`1.0.0` 六个输入均通过，无需豁免。此项仅验证版本声明。 |
+| 两版隔离 Desktop | 在 Windows x64 `0.2.2-rc.3` 与 `0.4.0-rc.1` 各自的隔离 profile 安装同一个包。两版均使用模拟账户、流式服务和 Codex，均通过 `DESKTOP_ACCOUNT_OK`、`DESKTOP_STREAM_OK`、`DESKTOP_DELEGATION_OK`。 |
+| 正式安装 | 在正式 Desktop `0.4.0-rc.1` 使用官方 CLI 从 v0.2.0 升级。安装前后授权文件、profile 配置及版本豁免记录一致。重启后沿用原 ChatGPT 授权、Clash Verge 代理和 Codex 路径，未切换节点。 |
+| 主对话 | 新建会话选择 `gpt-5.6-luna`。真实请求由 `dsh-chatgpt` 处理，7 个文本增量组成 `DSH_021_LUNA_OK`，本轮 `completed`。 |
+| 独立子 Agent | 父会话调用 `subagent_dsh_chatgpt`。独立子会话的 `subagent-settled` 记录包含发送方 ID、`stopReason: completed` 和 `DSH_021_CODEX_OK`。父会话返回同一标记并正常完成。 |
+| MemSearch | 两轮均写入会话锚点。当前环境仍提示 `dsh CLI not found`，正文摘要与语义召回尚未通过验证。 |
+
+此次未单独核验订阅用量或 Credits 扣减。未在上表两版以外的 Desktop 上执行端到端测试。

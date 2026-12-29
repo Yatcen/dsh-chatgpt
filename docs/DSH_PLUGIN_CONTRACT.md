@@ -42,3 +42,11 @@ v0.2.0 的运行时依据为本机官方 Desktop 归档内的 `desktop-runtime.j
 - 本版兼容声明针对 `0.4.0-rc.1`。v0.1.1 保留原先 `0.2.2-rc.3` 的兼容声明。
 
 [官方版本记录](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1)
+
+## v0.2.1 的版本声明
+
+插件把 `engines.dsh` 和宿主提供的三个可选 peer（`@deepseek-ai/dsh-llm`、`@deepseek-ai/dsh-typert-protocol`、`@deepseek-ai/schemastery`）统一声明为 `*`。直接依赖继续使用锁定版本，保留 Windows 和 Node.js `>=24.9.0` 要求。
+
+Desktop `0.4.0-rc.1` 的 `@deepseek-ai/dsh-app-boot` 先检查 `engines.dsh`，缺少该字段时才检查 DSH peer。检查使用 `includePrerelease: true`，因此通配符也匹配预发布版。插件不写入宿主的版本豁免。账户卡优先查找 `remote:dshChatgpt`，旧版 Cordis 上可继续使用 `remote.dshChatgpt`。
+
+版本检查只能说明宿主是否允许加载。升级后应验证账户卡、主对话和独立子任务，实际覆盖的版本见 [Desktop 验收记录](DESKTOP_VALIDATION.md)。

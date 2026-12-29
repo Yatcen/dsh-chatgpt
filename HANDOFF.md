@@ -1,12 +1,10 @@
 # Project Handoff
 
-最后更新：2026-11-14
-
 项目根目录：`D:\AI\WorkSpace\20-dsh-chatgpt插件`
 
 当前阶段已交付 Windows Desktop 的可安装插件。隔离 profile 已通过真实账户的主对话与 Codex 子任务验收，额度判断和证据范围已写入实测记录。
 
-当前安装包版本为 `v0.2.0`，适配官方 Windows Desktop `0.4.0-rc.1`，首次 Git 基线为 `85a3530`。
+当前安装包版本为 `v0.2.1`，不限制 DSH 版本。当前验收环境为官方 Windows Desktop `0.4.0-rc.1`，首次 Git 基线为 `85a3530`。
 
 ## 已完成
 
@@ -69,3 +67,9 @@ npm pack
 - 16 项本地测试通过。独立新版 Desktop 通过 `DESKTOP_ACCOUNT_OK`、`DESKTOP_STREAM_OK`、`DESKTOP_DELEGATION_OK`。
 - 现有正式 profile 已升级至 0.2.0，真实 Luna 回复正常。授权和代理继续可用，MemSearch 自动捕获已确认。
 - 正式 Codex 子 Agent 已完成回传，原默认模型与代理设置保留。MemSearch 当前缺少 dsh CLI，正文摘要与语义召回尚待复验。详见验收文档。
+
+## v0.2.1 适配结果
+
+- 取消 DSH 版本限制，三个宿主 peer 改为 `*`。账户卡同时支持新旧 Cordis 的关联服务名称。未添加版本豁免。
+- 17 项本地测试通过。Windows Desktop `0.2.2-rc.3` 和 `0.4.0-rc.1` 均通过隔离账户、流式对话和 Codex 委派测试。
+- 正式 Desktop `0.4.0-rc.1` 沿用既有授权和代理，实测 Luna 返回 7 个文本增量，独立 Codex 子会话完成并向父会话交付结果。MemSearch 仍缺少 CLI。详见 [Desktop 验收记录](docs/DESKTOP_VALIDATION.md)。

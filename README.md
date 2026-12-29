@@ -4,15 +4,19 @@
 
 ## 当前阶段
 
-已提供可安装的 `dsh-chatgpt 0.2.0`，支持官方 Windows Desktop `0.4.0-rc.1`。旧版 Desktop `0.2.2-rc.3` 可使用 v0.1.1。v0.1.0 已在隔离 Desktop 中用真实账户验证 GPT 主对话流和独立 Codex 子 Agent 回传。测试期间 Credits 回退始终关闭，两条路径的真实验收请求均使用 ChatGPT 订阅内额度，均未使用 Credits。具体扣减量无法逐笔核对。见 [实测记录](docs/DESKTOP_VALIDATION.md#2026-11-14-实测)。
+从 `dsh-chatgpt 0.2.1` 起，插件不限制 DSH 版本。DSH 及宿主提供的 LLM、Typert 和 Schemastery 依赖均声明为 `*`，包括预发布版。保留 Windows 平台和 Node.js `>=24.9.0` 的运行要求。当前验收环境为官方 Windows Desktop `0.4.0-rc.1` x64。其他版本若改变插件接口，仍可能需要适配。各版本验证范围见 [Desktop 验收记录](docs/DESKTOP_VALIDATION.md)。
+
+v0.2.1 在 Windows Desktop `0.2.2-rc.3` 和 `0.4.0-rc.1` 的隔离环境中均通过账户卡、流式对话和 Codex 委派测试。在正式 Desktop `0.4.0-rc.1` 上，真实 Luna 流式回复和独立 Codex 子任务回传均通过。
+
+v0.1.0 曾在隔离 Desktop 中用真实账户验证 GPT 主对话流和独立 Codex 子 Agent 回传。测试期间 Credits 回退始终关闭，两条路径的真实验收请求均使用 ChatGPT 订阅内额度，均未使用 Credits。具体扣减量无法逐笔核对。见 [实测记录](docs/DESKTOP_VALIDATION.md#2026-11-14-实测)。
 
 ## 安装和使用
 
-1. 从项目根目录运行 `npm pack` 生成 `dsh-chatgpt-0.2.0.tgz`，或使用已打好的包。
+1. 从 [GitHub Releases](https://github.com/Yatcen/dsh-chatgpt/releases) 下载 `dsh-chatgpt-0.2.1.tgz`，或在项目根目录运行 `npm pack` 生成安装包。
 2. 打开官方 Desktop 一次以创建 profile。启用 **Manage dsh Command** 后完全退出 Desktop，在新开的 PowerShell 中执行：
 
    ```powershell
-   dsh plugin --profile desktop add ./dsh-chatgpt-0.2.0.tgz
+   dsh plugin --profile desktop add ./dsh-chatgpt-0.2.1.tgz
    ```
 
 3. 已授权用户升级后可继续使用现有 ChatGPT 授权和代理设置。首次使用时，重启 Desktop，从 **Settings → Models → ChatGPT** 点击 **Continue with ChatGPT**，再打开授权链接。自行选择 ChatGPT 账号与 workspace，授权计划用量，随后返回 Desktop。对话输入框的模型选择器会展示该账户当前公开的模型。
@@ -26,6 +30,8 @@
 ### Windows 下的 MemSearch
 
 如果同一个 Desktop profile 已安装 MemSearch 0.1.8 或 0.1.9，新版启动后会自动修复索引进程闪出命令窗口的问题，保留自动捕获、索引和维护任务。补丁只匹配这两个版本的原始运行文件。若已知版本被重装覆盖，插件会重新检查。使用自定义源码链接或其他版本时，插件跳过兼容修复。首次升级按上面的安装步骤完全退出 Desktop，再安装新版并打开。若 DSH 日志提示需要重启，请再重启一次以加载补丁。
+
+MemSearch 使用 `dsh-headless` 摘要时还需要可用的 `dsh` 命令。当前正式环境缺少这个命令，两次测试都只留下会话锚点和摘要不可用提示，正文摘要与语义召回仍待复验。
 
 Canonical root：
 
